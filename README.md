@@ -1,6 +1,6 @@
 # Home SIEM Lab: Investigation Write-Up
 
-**In this repo:** [custom detection rules](rules/) · [configuration notes](config/README.md) · [screenshots](screenshots/)
+**Project page:** [wazuh-siem-detection-lab.vercel.app](https://wazuh-siem-detection-lab.vercel.app) · **In this repo:** [custom detection rules](rules/) · [configuration notes](config/README.md) · [screenshots](screenshots/)
 
 > **Summary:** I stood up a Wazuh SIEM, instrumented a Windows 10 endpoint with Sysmon, and executed three distinct attack techniques against it: credential dumping, scheduled-task persistence, and brute force. Each was detected, triaged like a real alert, and mapped to MITRE ATT&CK and Essential Eight controls. One technique (persistence) was invisible to the out-of-the-box ruleset, so I **authored a custom detection rule** to catch it.
 
