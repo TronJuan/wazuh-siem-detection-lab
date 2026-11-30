@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home SIEM Lab</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="A Wazuh SIEM home lab: three attack techniques detected, investigated and mapped to MITRE ATT&CK and the Essential Eight, with custom detection rules.">
+<style>
+  :root {
+    --bg: #f7f8fa;
+    --surface: #ffffff;
+    --text: #16181d;
+    --muted: #5b6270;
+    --border: #e2e5ea;
+    --accent: #0b6bcb;
+    --accent-text: #ffffff;
+    --tag-bg: #eef3fb;
+    --tag-text: #1f4f8a;
+    --alert: #b4232c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1115;
+      --surface: #171a21;
+      --text: #e7e9ee;
+      --muted: #9aa2b1;
+      --border: #2a2f3a;
+      --accent: #4c9bec;
+      --accent-text: #0f1115;
+      --tag-bg: #1c2633;
+      --tag-text: #a9c8ef;
+      --alert: #f0727a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 960px; margin: 0 auto; padding: 48px 16px 64px; }
+  .eyebrow { color: var(--muted); font-size: 14px; letter-spacing: .04em; text-transform: uppercase; margin: 0 0 8px; }
+  h1 { font-size: clamp(32px, 6vw, 44px); line-height: 1.15; margin: 0 0 16px; }
+  h2 { font-size: 24px; margin: 56px 0 16px; }
+  h3 { font-size: 18px; margin: 0 0 4px; }
+  .lede { font-size: 18px; color: var(--muted); max-width: 680px; margin: 0 0 24px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 40px; }
+  .btn {
+    display: inline-block; padding: 10px 18px; border-radius: 8px;
+    font-weight: 600; text-decoration: none; border: 1px solid var(--accent);
+  }
+  .btn.primary { background: var(--accent); color: var(--accent-text); }
+  .btn.secondary { color: var(--accent); }
+  figure { margin: 0; }
+  figure img {
+    display: block; width: 100%; height: auto;
+    border: 1px solid var(--border); border-radius: 10px; background: #fff;
+  }
+  figcaption { color: var(--muted); font-size: 14px; margin-top: 8px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 32px; }
+  .stat { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+  .stat b { display: block; font-size: 28px; }
+  .stat span { color: var(--muted); font-size: 14px; }
+  .cards { display: grid; gap: 16px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 20px; }
+  .card p { margin: 8px 0 0; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .tag { background: var(--tag-bg); color: var(--tag-text); font-size: 13px; padding: 2px 8px; border-radius: 6px; font-family: ui-monospace, Consolas, monospace; }
+  .insight { color: var(--muted); }
+  .insight strong { color: var(--text); }
+  .gallery { display: grid; gap: 32px; }
+  figure.narrow { max-width: 560px; }
+  ul.tools { padding-left: 20px; margin: 0; }
+  footer { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--border); color: var(--muted); font-size: 14px; }
+  a { color: var(--accent); }
+  @media (max-width: 600px) {
+    main { padding-top: 32px; }
+    .stats { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">Portfolio project · Blue team and detection engineering</p>
+  <h1>Home SIEM Lab</h1>
+  <p class="lede">I built a Wazuh SIEM, instrumented a Windows 10 endpoint with Sysmon, and attacked it three ways. Each attack was detected, investigated like a real alert, and mapped to MITRE ATT&amp;CK and the Essential Eight. Where the default rules missed an attack, I wrote my own detection.</p>
+  <div class="actions">
+    <a class="btn primary" href="https://github.com/TronJuan/wazuh-siem-detection-lab#readme">Read the full write-up</a>
+    <a class="btn secondary" href="https://github.com/TronJuan/wazuh-siem-detection-lab/tree/main/rules">View the detection rules</a>
+  </div>
+
+  <figure>
+    <a href="img/00-agent-overview.png"><img src="img/00-agent-overview.png" width="2556" height="1294" alt="Wazuh agent overview for the Windows 10 endpoint, showing MITRE ATT&amp;CK tactics detected during testing"></a>
+    <figcaption>The monitored Windows 10 endpoint in Wazuh, with the ATT&amp;CK tactics seen during testing.</figcaption>
+  </figure>
+
+  <div class="stats">
+    <div class="stat"><b>3</b><span>attack scenarios run and investigated</span></div>
+    <div class="stat"><b>2</b><span>custom Wazuh detection rules written</span></div>
+    <div class="stat"><b>E8</b><span>every finding mapped to Essential Eight controls</span></div>
+  </div>
+
+  <h2>What I tested</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>Credential dumping with mimikatz</h3>
+      <div class="tags"><span class="tag">T1003</span><span class="tag">T1105</span><span class="tag">rule 92213 · level 15</span><span class="tag">rule 92203</span></div>
+      <p class="insight"><strong>Finding:</strong> Wazuh caught the tool landing on disk, not the LSASS memory read itself, because the Sysmon config never logged that access. I wrote rule 100110 for the technique and documented the telemetry gap it depends on.</p>
+    </div>
+    <div class="card">
+      <h3>Persistence via a scheduled task</h3>
+      <div class="tags"><span class="tag">T1053.005</span><span class="tag">custom rule 100100 · level 12</span></div>
+      <p class="insight"><strong>Finding:</strong> the default ruleset raised nothing. The telemetry was there, so I authored rule 100100 to match <code>schtasks /create</code>, and it fired on the next run.</p>
+    </div>
+    <div class="card">
+      <h3>Brute force, local and remote RDP from Kali</h3>
+      <div class="tags"><span class="tag">T1110</span><span class="tag">T1021.001</span><span class="tag">T1550.002</span><span class="tag">rule 60204 · level 10</span><span class="tag">rule 92657</span></div>
+      <p class="insight"><strong>Finding:</strong> one failed logon is noise; the correlation rule firing after eight is the signal. The remote run ended in a successful NTLM logon that Wazuh flagged as possible pass-the-hash from the host <code>kali</code>.</p>
+    </div>
+  </div>
+
+  <h2>From the dashboard</h2>
+  <div class="gallery">
+    <figure>
+      <a href="img/b1-rule-100100-dashboard.png"><img src="img/b1-rule-100100-dashboard.png" width="2554" height="1297" loading="lazy" alt="Wazuh dashboard filtered on custom rule 100100, showing one level-12 alert"></a>
+      <figcaption>My custom persistence rule (100100) firing at level 12 on the scheduled-task attack.</figcaption>
+    </figure>
+    <figure>
+      <a href="img/a1-mimikatz-alerts.png"><img src="img/a1-mimikatz-alerts.png" width="2556" height="1296" loading="lazy" alt="Wazuh events list with a level-15 alert and mimikatz file-creation alerts"></a>
+      <figcaption>The level-15 alert and the burst of mimikatz file-creation events that started the investigation.</figcaption>
+    </figure>
+    <figure class="narrow">
+      <a href="img/c5-rule-92657-details.png"><img src="img/c5-rule-92657-details.png" width="1278" height="1254" loading="lazy" alt="Wazuh alert 92657: successful remote NTLM logon from kali, possible pass-the-hash"></a>
+      <figcaption>The remote brute force landing: a successful NTLM logon from the attacker host, mapped to three ATT&amp;CK techniques.</figcaption>
+    </figure>
+  </div>
+
+  <h2>Tools and skills</h2>
+  <ul class="tools">
+    <li>Wazuh 4.14 (manager, indexer, dashboard) and custom rule writing in <code>local_rules.xml</code></li>
+    <li>Sysmon with the SwiftOnSecurity config; Windows Security event log analysis (4624, 4625)</li>
+    <li>Attack simulation with mimikatz, <code>schtasks</code> and Hydra from Kali Linux, on an isolated VirtualBox network</li>
+    <li>MITRE ATT&amp;CK mapping, alert triage, timelines, and Essential Eight remediation advice</li>
+  </ul>
+
+  <footer>
+    Full investigation, rules and config notes on <a href="https://github.com/TronJuan/wazuh-siem-detection-lab">GitHub</a>. All testing was done in an isolated home lab; no production systems or data were involved.
+  </footer>
+</main>
+</body>
+</html>

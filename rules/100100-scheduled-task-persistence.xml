@@ -1,0 +1,17 @@
+<!--
+  Rule 100100: scheduled-task persistence (MITRE ATT&CK T1053.005)
+  Fires on Sysmon Event ID 1 (process creation) where schtasks.exe is run with /create.
+  Status: deployed and verified in the lab (fired at level 12 on 2026-11-30).
+  Deploy: append to /var/ossec/etc/rules/local_rules.xml on the Wazuh manager, then restart wazuh-manager.
+-->
+<group name="local,sysmon,attack,">
+  <rule id="100100" level="12">
+    <if_group>sysmon_event1</if_group>
+    <field name="win.eventdata.image">schtasks.exe</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)/create</field>
+    <description>Persistence: scheduled task created via schtasks.exe</description>
+    <mitre>
+      <id>T1053.005</id>
+    </mitre>
+  </rule>
+</group>
