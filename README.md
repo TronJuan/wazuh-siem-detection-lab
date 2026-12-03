@@ -164,6 +164,7 @@ Two variants:
 
 ![Successful logon from the Kali host](screenshots/c4-kali-rdp-logon.png)
 *The successful logon from the attacker: `ipAddress 192.168.56.106`, `workstationName kali`, `logonType 3`, NTLM.*
+*Note: `agent.ip` in this capture reads `192.168.56.107`, not the `192.168.56.120` listed in the lab table. `agent.ip` is the address the Wazuh manager recorded for the agent when the alert was raised; the endpoint (agent 001, `WindowsVM`) is the same host.*
 
 ![Rule 92657 details](screenshots/c5-rule-92657-details.png)
 *Rule 92657: "Successful Remote Logon Detected … possible pass-the-hash attack … Verify that kali is allowed to perform RDP connections".*
